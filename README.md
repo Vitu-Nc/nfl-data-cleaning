@@ -56,4 +56,7 @@ Built in `02_star_schema.ipynb` and modeled in Power BI.
 2. Create a virtual environment and run `pip install -r requirements.txt`.
 3. Run `practice.ipynb` to produce the cleaned file.
 4. Run `02_star_schema.ipynb` to produce the four star schema CSVs.
+<<<<<<< HEAD
 5. Load the CSVs into Power BI and create the relationships and measures.
+![Star schema](images/star_schema.png)
+>>>>>>> 8ffff967505de2dea386d2fe468a60107932ff8e
