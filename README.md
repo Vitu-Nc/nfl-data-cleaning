@@ -39,3 +39,6 @@ Tools: Python (pandas, numpy) in VS Code with Jupyter, Power BI Desktop, Git and
 
 ## How to reproduce
 Download the dataset from Kaggle into a Data/ folder, then run practice.ipynb.
+
+
+![Star schema](images/star_schema.png)
