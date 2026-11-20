@@ -1,4 +1,4 @@
-# NFL Play-by-Play: Data Cleaning and Power BI Dashboard
+# NFL Play-by-Play: Data Cleaning, Star Schema and Power BI Dashboard
 
 Dataset: NFL Play by Play 2009-2017 (Kaggle, maxhorowitz)
 
@@ -13,6 +13,19 @@ Tools: Python (pandas, numpy) in VS Code with Jupyter, Power BI Desktop, Git and
 6. Checked duplicates (0), converted Date to datetime
 7. Left EPA, WPA and probability columns as NaN to avoid biasing averages
 8. Trimmed to 42 columns for Power BI
+
+## Data model (star schema)
+Built in `02_star_schema.ipynb` and modeled in Power BI.
+
+- `fact_plays`: one row per play (380,760 rows), with keys, scores and measures such as EPA and yards gained
+- `dim_date`: one row per day from the first game to the last, with NFL season
+- `dim_playtype`: play types grouped into categories
+- `dim_team`: team codes with a franchise code
+- `dim_team` is a role-playing dimension: offense is the active relationship, while defense, home and away are inactive and switched on in DAX with `USERELATIONSHIP`
+- 35 raw team codes roll up into 32 franchises, because the Jaguars (JAC/JAX), Rams (STL/LA) and Chargers (SD/LAC) changed codes
+- Integrity checks confirm unique keys, no null keys, and that every fact row matches its dimensions
+
+![Star schema](images/star_schema.png)
 
 ## Dashboard
 
@@ -36,9 +49,12 @@ Tools: Python (pandas, numpy) in VS Code with Jupyter, Power BI Desktop, Git and
 - The passer ranking counts every play with that passer, including sacks, and requires at least 500 plays.
 - EPA by down and quarter covers Pass and Run plays only. The higher 4th-down average likely reflects situations where teams chose to go for it.
 - Quarter 5 is overtime and has far fewer plays, so its negative average is not reliable.
+- Player names are text only, so two players sharing an initial and surname would be merged in the passer ranking.
 
 ## How to reproduce
-Download the dataset from Kaggle into a Data/ folder, then run practice.ipynb.
-
-
+1. Download the dataset from Kaggle into a `Data/` folder.
+2. Create a virtual environment and run `pip install -r requirements.txt`.
+3. Run `practice.ipynb` to produce the cleaned file.
+4. Run `02_star_schema.ipynb` to produce the four star schema CSVs.
+5. Load the CSVs into Power BI and create the relationships and measures.
 ![Star schema](images/star_schema.png)
