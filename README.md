@@ -83,3 +83,5 @@ Built in `02_star_schema.ipynb` and modeled in Power BI.
 - Add home vs. away and win probability analysis using the inactive team relationships.
 - Move the transformation upstream (SQL or a scheduled script) so the dashboard layer stays thin.
 - Publish the report to Power BI Service and add row-level checks on key measures.
+- [Dashboard report (PDF)](https://github.com/Vitu-Nc/nfl-data-cleaning/raw/main/reports/nfl_dashboard.pdf)
+- [Star schema dashboard report (PDF)](https://github.com/Vitu-Nc/nfl-data-cleaning/raw/main/reports/nfl_star_schema_dashboard.pdf)
