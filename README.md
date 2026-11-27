@@ -62,3 +62,24 @@ Built in `02_star_schema.ipynb` and modeled in Power BI.
 ![Dashboard page 4](images/dashboard_star_schema.png)
 ![Detail 1](images/dashboard_star_schema_detail1.png)
 ![Detail 2](images/dashboard_star_schema_detail2.png)
+## Key findings (star schema dashboard)
+- League-wide Avg EPA is about 0.00 across scrimmage plays, as expected: one team's offensive gain is another team's defensive loss.
+- Offense and defense can be compared per franchise using the role-playing team dimension (Avg EPA vs. Avg EPA Allowed).
+- Net EPA (offense minus defense) ranks franchises on one scale. [Add the top and bottom teams here after reading the exact data labels.]
+- 35 raw team codes roll up into 32 franchises, so Jaguars, Rams and Chargers appear once across all seasons.
+
+## Limitations of the model
+- Player names are text only. The `_ID` columns were dropped, so two players sharing an initial and surname would be merged. This was not checked in the data.
+- EPA comes from the dataset's own model and is blank where it did not score a play. Averages skip blanks.
+- The page is filtered to scrimmage plays (Pass, Run, Sack, QB Kneel, Spike). Kicking plays are excluded because their EPA is not comparable.
+- Avg EPA Allowed reflects the offenses a defense faced, not defensive quality alone.
+- The 2017 season may be partial in this file, so its season-level values should be read with caution. [Confirm by comparing 2017 and 2016 play counts.]
+- Only four dimensions were built. Players, penalties and pass/run detail remain as text columns or were left out.
+- Franchise grouping uses the current code (JAX, LA, LAC) as the display name.
+
+## What's next
+- Add a `dim_player` after checking for duplicate names, or restore the player ID columns.
+- Add full team names, divisions and conferences to `dim_team`.
+- Add home vs. away and win probability analysis using the inactive team relationships.
+- Move the transformation upstream (SQL or a scheduled script) so the dashboard layer stays thin.
+- Publish the report to Power BI Service and add row-level checks on key measures.
