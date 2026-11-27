@@ -57,3 +57,8 @@ Built in `02_star_schema.ipynb` and modeled in Power BI.
 3. Run `practice.ipynb` to produce the cleaned file.
 4. Run `02_star_schema.ipynb` to produce the four star schema CSVs.
 5. Load the CSVs into Power BI and create the relationships and measures.
+
+### Page 4: Offense vs. defense EPA by franchise (star schema)
+![Dashboard page 4](images/dashboard_star_schema.png)
+![Detail 1](images/dashboard_star_schema_detail1.png)
+![Detail 2](images/dashboard_star_schema_detail2.png)
